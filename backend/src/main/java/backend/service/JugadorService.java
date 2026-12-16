@@ -2,34 +2,40 @@ package backend.service;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import backend.model.Jugador;
+import java.util.ArrayList;
 
 @Service
 public class JugadorService {
 
-    public List<Jugador> obtenerJugadores(){
+    private final List<Jugador> jugadores = new ArrayList<>();
+    private int siguienteId = 4;
 
-        Jugador jugador1 = new Jugador(1, "Víctor");
-        Jugador jugador2 = new Jugador(2, "Juan");
-        Jugador jugador3 = new Jugador(3, "Daniel");
-
-        List<Jugador> listaJugadores = List.of(jugador1,jugador2,jugador3);
-        return listaJugadores;
+    // Inicializar jugadores
+    public JugadorService(){
+        jugadores.add(new Jugador(1, "Daniel"));
+        jugadores.add(new Jugador(2, "Juan"));
+        jugadores.add(new Jugador(3, "Víctor"));
     }
 
+    // Devolver lista jugadores
+    public List<Jugador> obtenerJugadores(){
+        return jugadores;
+    }
+
+    // Devolver un jugador por ID
     public Jugador obtenerJugador(int id){
-
-        List<Jugador> listaJugadores = obtenerJugadores();
-
-        for (Jugador jugador : listaJugadores) {
-        if (jugador.getId() == id) {
-
-            return jugador;
-        
-            }
+        for (Jugador jugador : jugadores) {
+        if (jugador.getId() == id) {return jugador;}
         }
-
         return null;
-       
+    }
+
+    // Añadir Jugador
+    public Jugador agregarJugador(String nombre){
+        Jugador nuevoJugador = new Jugador(siguienteId, nombre);
+        siguienteId ++;
+        jugadores.add(nuevoJugador);
+        return nuevoJugador;
     }
 
 }
